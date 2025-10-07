@@ -1,5 +1,6 @@
 import { IsNotEmpty} from "class-validator";
-import { Column, Entity, ManyToOne, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import { Column, Entity, OneToMany, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import { Produto } from "../../Produto/entities/produto.entity";
 
 @Entity({name: "tb_categorias"})
 export class Categoria {
@@ -11,4 +12,6 @@ export class Categoria {
     @Column({length: 100, nullable: false})
     titulo: string;
 
+    @OneToMany(() => Produto, (produto) => produto.categoria)
+    produto: Produto[]
 }
